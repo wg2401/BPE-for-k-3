@@ -1,0 +1,81 @@
+@recovery.{u_1} : ∀ {β : Type u_1} [inst : DecidableEq.{u_1 + 1} β] {w w' t : List.{u_1} β}
+  {rs : List.{u_1} (Rule.{u_1} β)} {u g : ℕ},
+  Run.{u_1} w rs w' u →
+    GStep.{u_1} w t g →
+      LE.le.{0} 1 (List.length.{u_1} rs) →
+        LE.le.{0} u
+          (HAdd.hAdd.{0, 0, 0} g (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (List.length.{u_1} rs) 1) (D.{u_1} t)))
+@OPT_le_recovery.{u_1} : ∀ {β : Type u_1} [inst : DecidableEq.{u_1 + 1} β] {s t : List.{u_1} β} {g k : ℕ},
+  GStep.{u_1} s t g →
+    LE.le.{0} 1 k →
+      LE.le.{0} (OPT.{u_1} s k) (HAdd.hAdd.{0, 0, 0} g (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} k 1) (D.{u_1} t)))
+@recovery_span.{u_1} : ∀ {β : Type u_1} [inst : DecidableEq.{u_1 + 1} β] {w : List.{u_1} β} (sd : SpanData.{u_1} w)
+  (a b z : β),
+  (∀ (x y : β), LE.le.{0} (cnt.{u_1} x y w) (cnt.{u_1} a b w)) →
+    LE.le.{0} 1 (SpanData.k.{u_1} sd) →
+      LE.le.{0} (SpanData.util.{u_1} sd)
+        (HAdd.hAdd.{0, 0, 0} (cnt.{u_1} a b w)
+          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (SpanData.k.{u_1} sd) 1) (D.{u_1} (fm.{u_1} a b z w))))
+@main_theorem.{u_1} : ∀ {β : Type u_1} [inst : DecidableEq.{u_1 + 1} β] {s t t₂ t₃ : List.{u_1} β} {g h j : ℕ},
+  GStep.{u_1} s t g →
+    GStep.{u_1} t t₂ h →
+      GStep.{u_1} t₂ t₃ j →
+        LE.le.{0} (HMul.hMul.{0, 0, 0} 7 (OPT.{u_1} s 3))
+          (HMul.hMul.{0, 0, 0} 12 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} g h) j))
+rho3_eq_seven_twelfths : (∀ (γ : Type) [inst : DecidableEq.{1} γ] (s t t₂ t₃ : List.{0} γ) (g h j : ℕ),
+    GStep.{0} s t g →
+      GStep.{0} t t₂ h →
+        GStep.{0} t₂ t₃ j →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} 7 (OPT.{0} s 3))
+            (HMul.hMul.{0, 0, 0} 12 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} g h) j))) ∧
+  ∃ (s : List.{0} ℕ) (t : List.{0} ℕ) (t₂ : List.{0} ℕ) (t₃ : List.{0} ℕ),
+    Eq.{1} (List.length.{0} s) 27 ∧
+      GStep.{0} s t 4 ∧
+        GStep.{0} t t₂ 2 ∧
+          GStep.{0} t₂ t₃ 1 ∧
+            Eq.{1} (OPT.{0} s 3) 12 ∧
+              Eq.{1} (HMul.hMul.{0, 0, 0} 7 (OPT.{0} s 3))
+                (HMul.hMul.{0, 0, 0} 12 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 4 2) 1))
+@D_le_two_mu.{u_1} : ∀ {β : Type u_1} [inst : DecidableEq.{u_1 + 1} β] {t t' : List.{u_1} β} {h : ℕ},
+  GStep.{u_1} t t' h → LE.le.{0} (D.{u_1} t) (HMul.hMul.{0, 0, 0} 2 h)
+@D_le_steps.{u_1} : ∀ {β : Type u_1} [inst : DecidableEq.{u_1 + 1} β] {t t₂ t₃ : List.{u_1} β} {h j : ℕ},
+  GStep.{u_1} t t₂ h →
+    GStep.{u_1} t₂ t₃ j →
+      LE.le.{0} (HMul.hMul.{0, 0, 0} 3 (D.{u_1} t)) (HMul.hMul.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} h j))
+@D_le_OPT.{u_1} : ∀ {β : Type u_1} [DecidableEq.{u_1 + 1} β] [Infinite.{u_1 + 1} β] (t : List.{u_1} β),
+  LE.le.{0} (D.{u_1} t) (OPT.{u_1} t 2)
+@Audit.strict_main.{u_1} : ∀ {β : Type u_1} [inst : DecidableEq.{u_1 + 1} β] {s t t₂ t₃ : List.{u_1} β} {g h j : ℕ}
+  {z₁ z₂ z₃ : β},
+  Audit.SGStep.{u_1} s s t g z₁ →
+    Audit.SGStep.{u_1} (List.cons.{u_1} z₁ s) t t₂ h z₂ →
+      Audit.SGStep.{u_1} (List.cons.{u_1} z₂ (List.cons.{u_1} z₁ s)) t₂ t₃ j z₃ →
+        LE.le.{0} (HMul.hMul.{0, 0, 0} 7 (Audit.SOPT.{u_1} s 3))
+          (HMul.hMul.{0, 0, 0} 12 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} g h) j))
+Audit.strict_witness : Audit.SGStep.{0} wS wS wT₁ 4 6 ∧
+  Audit.SGStep.{0} (List.cons.{0} 6 wS) wT₁ wT₂ 2 7 ∧
+    Audit.SGStep.{0} (List.cons.{0} 7 (List.cons.{0} 6 wS)) wT₂ wT₃ 1 8 ∧ Eq.{1} (Audit.SOPT.{0} wS 3) 12
+Audit.rho3_univ.{u_1} : (∀ (γ : Type u_1) [inst : DecidableEq.{u_1 + 1} γ] (s t t₂ t₃ : List.{u_1} γ) (g h j : ℕ),
+    GStep.{u_1} s t g →
+      GStep.{u_1} t t₂ h →
+        GStep.{u_1} t₂ t₃ j →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} 7 (OPT.{u_1} s 3))
+            (HMul.hMul.{0, 0, 0} 12 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} g h) j))) ∧
+  ∃ (s : List.{0} ℕ) (t : List.{0} ℕ) (t₂ : List.{0} ℕ) (t₃ : List.{0} ℕ),
+    Eq.{1} (List.length.{0} s) 27 ∧ GStep.{0} s t 4 ∧ GStep.{0} t t₂ 2 ∧ GStep.{0} t₂ t₃ 1 ∧ Eq.{1} (OPT.{0} s 3) 12
+def BPE.GStep.{u_1} : {β : Type u_1} → [DecidableEq.{u_1 + 1} β] → List.{u_1} β → List.{u_1} β → ℕ → Prop :=
+fun {β : Type u_1} [DecidableEq.{u_1 + 1} β] (w w' : List.{u_1} β) (g : ℕ) =>
+  ∃ (a : β) (b : β),
+    ∃ z ∉ w,
+      (∀ (x y : β), LE.le.{0} (cnt.{u_1} x y w) (cnt.{u_1} a b w)) ∧
+        Eq.{u_1 + 1} w' (fm.{u_1} a b z w) ∧ Eq.{1} g (cnt.{u_1} a b w)
+def BPE.OPT.{u_1} : {β : Type u_1} → List.{u_1} β → ℕ → ℕ :=
+fun {β : Type u_1} (w : List.{u_1} β) (k : ℕ) =>
+  sSup.{0}
+    (Set.ofPred.{0} fun (u : ℕ) =>
+      ∃ (rs : List.{u_1} (Rule.{u_1} β)) (w' : List.{u_1} β), LE.le.{0} (List.length.{u_1} rs) k ∧ Run.{u_1} w rs w' u)
+'BPE.rho3_eq_seven_twelfths' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'BPE.recovery' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'BPE.Audit.strict_main' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'BPE.Audit.strict_witness' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'BPE.Audit.rho3_univ' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'BPE.Audit.D_le_max_add_D' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

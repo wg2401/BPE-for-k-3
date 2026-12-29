@@ -1,0 +1,21 @@
+@Alt.obs_step : ∀ {β : Type u_1} [inst : DecidableEq β] {w : List β} (sd : SpanData w) (a b z : β),
+  ∀ r < sd.k,
+    ∀ (i : ℕ) (x y : β),
+      (sd.W r)[i]? = some x →
+        (sd.W r)[i + 1]? = some y → ¬(x = a ∧ y = b) → ¬(x = b ∧ y = a) → (sd.S r).card ≤ D (fm a b z w)
+@Alt.block_steps : ∀ {β : Type u_1} [inst : DecidableEq β] {w : List β} (sd : SpanData w),
+  sd.Bdry →
+    ∀ (a z : β),
+      ∀ E ⊆ Finset.range sd.k,
+        (∀ r ∈ E, sd.W r = [a, a] ∨ sd.W r = [a, a, a]) → ∑ r ∈ E, (sd.S r).card ≤ cnt a a w + D (fm a a z w)
+@Alt.recovery_alt : ∀ {β : Type u_1} [inst : DecidableEq β] {w w' t : List β} {rs : List (Rule β)} {u g : ℕ},
+  Run w rs w' u → GStep w t g → 1 ≤ rs.length → u ≤ g + (rs.length - 1) * D t
+@Alt.OPT3_le : ∀ {β : Type u_1} [inst : DecidableEq β] {s t : List β} {g : ℕ}, GStep s t g → OPT s 3 ≤ g + 2 * D t
+@Alt.two_merge_alt : ∀ {β : Type u_1} [inst : DecidableEq β] {s t t₂ : List β} {g h : ℕ},
+  GStep s t g → GStep t t₂ h → 3 * OPT s 2 ≤ 4 * (g + h)
+@Alt.main_alt : ∀ {β : Type u_1} [inst : DecidableEq β] [Infinite β] {s t t₂ t₃ : List β} {g h j : ℕ},
+  GStep s t g → GStep t t₂ h → GStep t₂ t₃ j → 7 * OPT s 3 ≤ 12 * (g + h + j)
+'BPE.Alt.recovery_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BPE.Alt.OPT3_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BPE.Alt.main_alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BPE.rho3_eq_seven_twelfths' depends on axioms: [propext, Classical.choice, Quot.sound]
